@@ -2,6 +2,11 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.api.routes.health import router as health_router
+from app.api.routes.hospitals import router as hospital_router
+from app.api.routes.map import router as map_router
+from app.api.routes.roads import router as roads_router
+from app.api.routes.shelters import router as shelters_router
+from app.api.routes.zones import router as zone_router
 from app.core.config import settings
 from app.core.exceptions import AppException
 from app.core.logging import setup_logging
@@ -28,3 +33,8 @@ async def app_exception_handler(request: Request, exc: AppException) -> JSONResp
     )
 
 app.include_router(health_router)
+app.include_router(zone_router, prefix="/api")
+app.include_router(hospital_router, prefix="/api")
+app.include_router(shelters_router, prefix="/api")
+app.include_router(roads_router, prefix="/api")
+app.include_router(map_router, prefix="/api")
