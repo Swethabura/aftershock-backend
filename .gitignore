@@ -20,3 +20,6 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Alembic generated cache
+app/database/migrations/versions/__pycache__/

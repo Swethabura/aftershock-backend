@@ -6,6 +6,8 @@ from app.api.routes.hospitals import router as hospital_router
 from app.api.routes.map import router as map_router
 from app.api.routes.roads import router as roads_router
 from app.api.routes.shelters import router as shelters_router
+from app.api.routes.simulations import router as simulations_router
+from app.api.routes.weather import router as weather_router
 from app.api.routes.zones import router as zone_router
 from app.core.config import settings
 from app.core.exceptions import AppException
@@ -38,3 +40,5 @@ app.include_router(hospital_router, prefix="/api")
 app.include_router(shelters_router, prefix="/api")
 app.include_router(roads_router, prefix="/api")
 app.include_router(map_router, prefix="/api")
+app.include_router(simulations_router, prefix="/api")
+app.include_router(weather_router, prefix="/api")

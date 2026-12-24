@@ -17,7 +17,7 @@ from app.database.base import Base
 
 class FloodAssessment(Base):
     __tablename__ = "flood_assessments"
-    
+
     __table_args__ = (
         UniqueConstraint(
             "simulation_id",
@@ -31,6 +31,7 @@ class FloodAssessment(Base):
 
     simulation_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True),
+        ForeignKey("simulation_runs.id"),
         default=uuid4,
         nullable=False,
         index=True,
