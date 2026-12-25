@@ -1,8 +1,11 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from app.api.routes.ai import router as ai_router
 from app.api.routes.health import router as health_router
 from app.api.routes.hospitals import router as hospital_router
+from app.api.routes.incidents import router as incidents_router
+from app.api.routes.intelligence import router as intelligence_router
 from app.api.routes.map import router as map_router
 from app.api.routes.roads import router as roads_router
 from app.api.routes.shelters import router as shelters_router
@@ -42,3 +45,6 @@ app.include_router(roads_router, prefix="/api")
 app.include_router(map_router, prefix="/api")
 app.include_router(simulations_router, prefix="/api")
 app.include_router(weather_router, prefix="/api")
+app.include_router(intelligence_router, prefix="/api")
+app.include_router(incidents_router, prefix="/api")
+app.include_router(ai_router, prefix="/api")

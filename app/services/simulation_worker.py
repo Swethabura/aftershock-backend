@@ -7,6 +7,7 @@ from app.models import FloodAssessment, SimulationRun
 from app.services.flood_simulation import persist_flood_timestep
 from app.services.rainfall_provider import get_rainfall_by_zone
 
+MAX_TIMESTEPS = 4
 
 async def process_next_timestep(
     db: AsyncSession,
@@ -33,6 +34,12 @@ async def process_next_timestep(
     next_timestep_index = (
         0 if last_timestep_index is None else last_timestep_index + 1
     )
+    
+    if next_timestep_index >= MAX_TIMESTEPS:
+        simulation.status = "COMPLETED"
+        simulation.completed_at = func.now()
+        await db.commit()
+        return False
 
     rainfall_by_zone = await get_rainfall_by_zone(
         db,
@@ -46,5 +53,10 @@ async def process_next_timestep(
         rainfall_by_zone=rainfall_by_zone,
         duration_hours=simulation.timestep_interval_minutes / 60,
     )
+    
+    if next_timestep_index == MAX_TIMESTEPS - 1:
+        simulation.status = "COMPLETED"
+        simulation.completed_at = func.now()
+        await db.commit()
 
     return True
